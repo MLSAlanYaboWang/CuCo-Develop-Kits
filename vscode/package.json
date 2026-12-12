@@ -1,0 +1,181 @@
+{
+  "name": "cuco-tools",
+  "displayName": "CuCo Tools",
+  "description": "Build CuKernel, CooperOS modules and packages, and work with CuSh and CuCm from Visual Studio Code.",
+  "version": "1.1.0",
+  "publisher": "cooper-os",
+  "license": "Apache-2.0",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "cukernel",
+    "cooperos",
+    "cuco",
+    "cush",
+    "cupk",
+    "cuex"
+  ],
+  "activationEvents": [
+    "onCommand:cuco.buildKernel",
+    "onCommand:cuco.buildModules",
+    "onCommand:cuco.runQemu",
+    "onCommand:cuco.newCuPk",
+    "onCommand:cuco.validate",
+    "onCommand:cuco.installCuPk",
+    "onLanguage:cush",
+    "onLanguage:cupk"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "cuco.buildKernel",
+        "title": "CuCo: Build Kernel"
+      },
+      {
+        "command": "cuco.buildModules",
+        "title": "CuCo: Build Modules"
+      },
+      {
+        "command": "cuco.runQemu",
+        "title": "CuCo: Run QEMU"
+      },
+      {
+        "command": "cuco.newCuPk",
+        "title": "CuCo: New CuPk"
+      },
+      {
+        "command": "cuco.validate",
+        "title": "CuCo: Validate CuCm/CuSh"
+      },
+      {
+        "command": "cuco.installCuPk",
+        "title": "CuCo: Install CuPk"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "cuco.buildKernel"
+        },
+        {
+          "command": "cuco.buildModules"
+        },
+        {
+          "command": "cuco.runQemu"
+        },
+        {
+          "command": "cuco.newCuPk"
+        },
+        {
+          "command": "cuco.validate"
+        },
+        {
+          "command": "cuco.installCuPk"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "cuco.validate",
+          "when": "resourceExtname == .cucm || resourceExtname == .cush",
+          "group": "navigation"
+        },
+        {
+          "command": "cuco.installCuPk",
+          "when": "resourceExtname == .cupk",
+          "group": "navigation"
+        }
+      ]
+    },
+    "languages": [
+      {
+        "id": "cush",
+        "aliases": [
+          "CuSh",
+          "cush"
+        ],
+        "extensions": [
+          ".cush"
+        ],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "cupk",
+        "aliases": [
+          "CuPk",
+          "cupk"
+        ],
+        "extensions": [
+          ".cupk",
+          ".cupk.json"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "cush",
+        "scopeName": "source.cush",
+        "path": "./syntaxes/cush.tmLanguage.json"
+      },
+      {
+        "language": "cupk",
+        "scopeName": "source.cupk",
+        "path": "./syntaxes/cupk.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "cush",
+        "path": "./snippets/cush.json"
+      }
+    ],
+    "configuration": {
+      "title": "CuCo Tools",
+      "properties": {
+        "cuco.pythonPath": {
+          "type": "string",
+          "default": "python",
+          "scope": "machine-overridable",
+          "description": "Python 3 executable used for CuKernel build scripts and python -m cuco."
+        },
+        "cuco.kernelRoot": {
+          "type": "string",
+          "default": "",
+          "scope": "machine-overridable",
+          "description": "Absolute path to the CuKernel checkout. Empty uses CUKERNEL_ROOT or a sibling CuKernel directory."
+        },
+        "cuco.modulesRoot": {
+          "type": "string",
+          "default": "",
+          "scope": "machine-overridable",
+          "description": "Absolute path to CuKernel-Standard-Modules. Empty uses a sibling of the CuKernel checkout."
+        },
+        "cuco.qemuArch": {
+          "type": "string",
+          "enum": [
+            "amd64",
+            "aarch64"
+          ],
+          "default": "amd64",
+          "description": "Target architecture passed to build.py --run."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.30",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.4.5"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "name": "CuPk package manifest",
+  "scopeName": "source.cupk",
+  "fileTypes": [
+    "cupk"
+  ],
+  "patterns": [
+    {
+      "name": "comment.line.number-sign.cupk",
+      "match": "#.*$"
+    },
+    {
+      "name": "comment.line.double-slash.cupk",
+      "match": "//.*$"
+    },
+    {
+      "name": "string.quoted.double.cupk",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.cupk",
+          "match": "\\\\[\"\\\\/bfnrt]"
+        },
+        {
+          "name": "constant.character.escape.unicode.cupk",
+          "match": "\\\\u[0-9A-Fa-f]{4}"
+        }
+      ]
+    },
+    {
+      "name": "constant.language.cupk",
+      "match": "\\b(?:true|false|null|all|x86_64|aarch64|application|system|package)\\b"
+    },
+    {
+      "name": "constant.numeric.cupk",
+      "match": "-?\\b\\d+(?:\\.\\d+){0,2}\\b"
+    },
+    {
+      "name": "support.type.property-name.cupk",
+      "match": "\"(?:schema|name|version|belonging|arch|description|rely|build|programs|source|member|auto|icon)\"\\s*:"
+    },
+    {
+      "name": "punctuation.separator.key-value.cupk",
+      "match": ":"
+    },
+    {
+      "name": "punctuation.separator.cupk",
+      "match": "[,{}\\[\\]]"
+    }
+  ]
+}

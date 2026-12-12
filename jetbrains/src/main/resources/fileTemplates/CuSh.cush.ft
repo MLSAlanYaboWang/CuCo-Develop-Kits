@@ -1,0 +1,11 @@
+# ${NAME}
+# CuSh script for CooperOS 1.1.0
+# Created by ${USER} on ${DATE}.
+
+set APP_NAME "${NAME}"
+set SCRIPT_DIR "/system/commands"
+
+echo "Starting $APP_NAME"
+
+if exist "$SCRIPT_DIR/Help.cucm" Help
+exit 0

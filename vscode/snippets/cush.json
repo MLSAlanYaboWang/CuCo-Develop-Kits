@@ -1,0 +1,49 @@
+{
+  "CuSh script header": {
+    "prefix": "cush-header",
+    "body": [
+      "# ${TM_FILENAME_BASE}",
+      "# CooperOS 1.1.0 CuSh script",
+      "",
+      "set APP_NAME \"${1:application}\"",
+      "$0"
+    ],
+    "description": "CuSh script header with an application variable."
+  },
+  "CuSh echo": {
+    "prefix": "echo",
+    "body": [
+      "echo \"${1:message}\""
+    ],
+    "description": "Print a quoted message after variable expansion."
+  },
+  "CuSh conditional call": {
+    "prefix": "if-exist",
+    "body": [
+      "if exist \"${1:/system/commands/Help.cucm}\" ${2:Help} \"${3:}\""
+    ],
+    "description": "Run a command when a path exists."
+  },
+  "CuSh script call": {
+    "prefix": "call",
+    "body": [
+      "call \"${1:/disk1/script.cush}\" ${2:argument}"
+    ],
+    "description": "Call a nested CuSh script."
+  },
+  "CuSh guarded exit": {
+    "prefix": "if-equal",
+    "body": [
+      "if equal \"${1:$ARCH}\" \"${2:x86_64}\" exit ${3:0}"
+    ],
+    "description": "Compare two values and exit when they are equal."
+  },
+  "CuSh autorun": {
+    "prefix": "autorun",
+    "body": [
+      "# Entering this directory runs this file when AutoRun=True.",
+      "echo \"${1:AutoRun complete}\""
+    ],
+    "description": "Minimal AutoRun.cush body."
+  }
+}

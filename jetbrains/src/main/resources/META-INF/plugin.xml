@@ -1,0 +1,41 @@
+<idea-plugin>
+  <id>org.cooper.cuco</id>
+  <name>CuCo Tools</name>
+  <vendor url="https://github.com/CooperOS">CooperOS</vendor>
+
+  <description><![CDATA[
+    <p>CuCo Tools integrates the CuKernel 1.1.0 developer workflow with
+    IntelliJ IDEA.</p>
+    <ul>
+      <li>Build the CuKernel checkout from the Tools menu.</li>
+      <li>Validate CuCm commands and CuSh scripts through the host-side
+      <code>python -m cuco</code> toolchain.</li>
+      <li>Create CuSh files from the built-in file template.</li>
+    </ul>
+    <p>The plugin uses the <code>CUKERNEL_ROOT</code> environment variable or a
+    sibling CuKernel checkout and performs no network access.</p>
+  ]]></description>
+
+  <depends>com.intellij.modules.platform</depends>
+
+  <extensions defaultExtensionNs="com.intellij">
+    <applicationService
+        serviceImplementation="org.cooper.cuco.services.CucoService"/>
+    <internalFileTemplate name="CuSh Script"/>
+  </extensions>
+
+  <actions>
+    <action id="CuCo.BuildKernel"
+            class="org.cooper.cuco.actions.BuildAction"
+            text="Build CuKernel"
+            description="Build the configured CuKernel checkout with build.py">
+      <add-to-group group-id="ToolsMenu" anchor="first"/>
+    </action>
+    <action id="CuCo.ValidateFile"
+            class="org.cooper.cuco.actions.ValidateAction"
+            text="Validate CuCm/CuSh"
+            description="Validate a CuCm command or CuSh script with python -m cuco">
+      <add-to-group group-id="ToolsMenu" anchor="after" relative-to-action="CuCo.BuildKernel"/>
+    </action>
+  </actions>
+</idea-plugin>

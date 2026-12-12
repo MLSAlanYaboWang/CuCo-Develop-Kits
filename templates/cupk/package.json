@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "name": "Hello",
+  "version": "1.0.0",
+  "belonging": "application",
+  "arch": "all",
+  "description": "Minimal CooperOS CuPk built from the CuEx template.",
+  "rely": [],
+  "build": {
+    "directory": "../cuex-app",
+    "command": "build.cmd"
+  },
+  "programs": [
+    {
+      "source": "../cuex-app/build/main.cuex",
+      "member": "prog/Hello.cuex",
+      "arch": "x86_64"
+    }
+  ]
+}

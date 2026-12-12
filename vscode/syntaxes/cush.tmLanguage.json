@@ -1,0 +1,44 @@
+{
+  "name": "CuSh",
+  "scopeName": "source.cush",
+  "fileTypes": [
+    "cush"
+  ],
+  "patterns": [
+    {
+      "name": "comment.line.number-sign.cush",
+      "match": "#.*$"
+    },
+    {
+      "name": "string.quoted.double.cush",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.cush",
+          "match": "\\\\[\"\\\\]"
+        }
+      ]
+    },
+    {
+      "name": "variable.other.cush",
+      "match": "\\$(?:\\{[A-Za-z_][A-Za-z0-9_]*\\}|[A-Za-z_][A-Za-z0-9_]*|\\$)"
+    },
+    {
+      "name": "keyword.control.cush",
+      "match": "\\b(?:if|not|exist|equal|notequal|call|exit)\\b"
+    },
+    {
+      "name": "support.function.builtin.cush",
+      "match": "\\b(?:set|unset|echo|cd)\\b"
+    },
+    {
+      "name": "constant.language.cush",
+      "match": "\\b(?:CWD|ARCH|SYS|USER|OS_VERSION)\\b"
+    },
+    {
+      "name": "constant.numeric.cush",
+      "match": "\\b\\d+\\b"
+    }
+  ]
+}

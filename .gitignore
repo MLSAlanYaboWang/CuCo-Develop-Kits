@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# VS Code extension build products
+vscode/node_modules/
+vscode/out/
+vscode/*.vsix
+*.vsix
+
+# JetBrains / Gradle
+jetbrains/.gradle/
+jetbrains/.idea/
+jetbrains/build/
+jetbrains/out/
+gradle-app.setting
+.gradletasknamecache
+
+# Template and kit build products
+templates/**/build/
+build/
+dist/
+*.o
+*.obj
+*.cuex
+*.cudl
+*.cusl
+*.cukm
+*.poex
+*.cupk
+*.cucm
+
+# Local editor and operating-system files
+.DS_Store
+Thumbs.db
+*.log
+*.swp
